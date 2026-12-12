@@ -1,4 +1,4 @@
-{% set version = "1.7.0" %}
+{% set version = "1.7.1" %}
 
 package:
   name: libglvnd-split
@@ -6,20 +6,20 @@ package:
 
 source:
   url: https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v{{ version }}/libglvnd-v{{ version }}.tar.bz2
-  sha256: d0e1925a3c9aee0143b8c181ac31d5637c8faa081759c277b8e16c7075612c11
+  sha256: a5bf26f16ca07af2241a19e4852f073c6fcda182966ed6d18a80f3cc0806faad
   patches:
     - libglvnd_look_for_egl_icd_in_system_location.patch
 
 build:
   skip: true  # [not linux]
-  number: 5
+  number: 0
 
 requirements:
   build:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - meson
-    - pkg-config
+    - pkgconf
     - ninja
     - sed
   host:
@@ -56,7 +56,7 @@ outputs:
         - {{ pin_subpackage('libglvnd', exact=True) }}
     test:
       requires:
-        - pkg-config
+        - pkgconf
       commands:
         - pkg-config --print-errors libglvnd
         - test -f $PREFIX/include/glvnd/GLdispatchABI.h
