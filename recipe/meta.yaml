@@ -19,7 +19,7 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - meson
-    - pkg-config
+    - pkgconf
     - ninja
     - sed
   host:
@@ -56,7 +56,7 @@ outputs:
         - {{ pin_subpackage('libglvnd', exact=True) }}
     test:
       requires:
-        - pkg-config
+        - pkgconf
       commands:
         - pkg-config --print-errors libglvnd
         - test -f $PREFIX/include/glvnd/GLdispatchABI.h
